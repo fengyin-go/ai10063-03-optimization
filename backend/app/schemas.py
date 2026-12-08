@@ -15,6 +15,14 @@ class PageResult(BaseModel, Generic[T]):
     size: int = 20
 
 
+class VersionedPageResult(PageResult[T]):
+    """带规则集合版本号的分页结果，用于断点续做与版本一致性校验。"""
+    revision: int
+    current_revision: int
+    change_note: str = ""
+    stale: bool = False
+
+
 class ActionResult(BaseModel):
     ok: bool
     message: str

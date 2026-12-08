@@ -28,6 +28,60 @@ export type PageResult = {
   size: number
 }
 
+/** 审查规则版本化分页结果：携带规则集合版本号，支持断点续做。 */
+export type RulePagePayload = {
+  items: EntryRow[]
+  total: number
+  page: number
+  size: number
+  revision: number
+  current_revision: number
+  change_note?: string
+  stale?: boolean
+}
+
+/** 规则版本确认待办与回执。 */
+export type RuleConfirmation = {
+  id: number
+  rule_id: number
+  revision: number
+  rule_name: string
+  rule_body: EntryRow
+  requester: string
+  requester_role: string
+  confirmer: string | null
+  confirmer_role: string | null
+  status: string
+  note: string
+  created_at: string
+  updated_at: string
+  events: { at: string; event: string; actor: string }[]
+  receipt?: {
+    receipt_no: string
+    rule_id: number
+    revision: number
+    requester: string
+    confirmer: string | null
+    status: string
+    issued_at: string
+  }
+}
+
+export type RuleVersionHistory = {
+  rule_id: number
+  current_revision: number
+  current_rule: EntryRow | null
+  snapshots: {
+    kind: string
+    rule_id: number
+    revision: number
+    rule_name: string
+    rule_body: EntryRow
+    is_current: boolean
+  }[]
+  confirmations: RuleConfirmation[]
+}
+
 export type ActionResult = {
   ok: boolean
   message: string
